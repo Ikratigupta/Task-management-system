@@ -4,9 +4,9 @@ import { TasksModule } from './tasks/tasks.module';
 
 @Module({
   imports: [
-    MongooseModule.forRoot(
-      'mongodb://localhost:27017/ablespace-assignment',
-    ),
+   MongooseModule.forRoot(
+   process.env.MONGODB_URI as string,
+),
     TasksModule,
   ],
 })

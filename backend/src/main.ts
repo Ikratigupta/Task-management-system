@@ -4,6 +4,13 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  console.log(
+  "Mongo URI:",
+  process.env.MONGODB_URI
+    ? process.env.MONGODB_URI.replace(/\/\/.*?:.*?@/, "//***:***@")
+    : "NOT SET"
+);
+
   app.enableCors({
     origin: true,
     credentials: true,
